@@ -53,7 +53,7 @@ export default function Transport() {
         </div>
 
         <div className="reveal mt-16 flex flex-wrap justify-center gap-x-12 gap-y-4">
-          {["نقطة تجمع واضحة من الرياض", "حافلات حديثة ومجهزة", "تفاصيل الانطلاق تصلك مبكرًا", "فريقنا على واتساب لأي استفسار"].map((point) => (
+          {["نقطة تجمع واضحة من الرياض", "حافلات حديثة ومجهزة", "الدفع عند الركوب", "تفاصيل الانطلاق تصلك مبكرًا", "فريقنا على واتساب لأي استفسار"].map((point) => (
             <span key={point} className="flex items-center gap-2 text-[var(--ivory)]/85 text-sm md:text-base">
               <CheckCircle2 className="w-5 h-5 text-[var(--gold)]" />
               {point}
