@@ -17,7 +17,7 @@ export default function FinalCta() {
 
       <div className="relative z-10 container text-center">
         <div className="reveal">
-          <span className="kicker justify-center !text-[var(--gold-soft)]">جاهز تبدأ رحلتك؟</span>
+          <span className="kicker justify-center !text-[var(--gold-soft)]">لبيك اللهم عمرة</span>
           <h2 className="mt-5 text-3xl md:text-6xl font-bold text-white [text-shadow:0_2px_20px_rgba(0,0,0,0.5)]">
             اسألنا عن رحلتك من الرياض
           </h2>
