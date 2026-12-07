@@ -6,7 +6,7 @@ import WhatsAppIcon from "./WhatsAppIcon";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 
-const heroDescription = "نرتب رحلة العمرة من الرياض بوضوح: نراجع معك الوجهة والمدة والسكن والنقل، ثم نؤكد الموعد والسعر المتاحين قبل الحجز.";
+const heroDescription = "نرتب لك رحلة العمرة من الرياض من أول خطوة: النقل بالحافلات والإقامة الفندقية والموعد الذي يناسبك، لتتفرغ أنت للعبادة.";
 
 export default function Hero() {
   const [typedDescription, setTypedDescription] = useState("");

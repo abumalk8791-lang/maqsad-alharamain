@@ -6,9 +6,9 @@ import { ASSETS, waLink } from "@/lib/brand";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 const ASSURANCES = [
-  { title: "تفاصيل قبل التأكيد", desc: "نراجع معك الوجهة والمدة والسكن والنقل قبل أن تحجز." },
-  { title: "السعر حسب المتاح", desc: "نوضح السعر للموعد والبرنامج المتاحين بدلاً من عرض سعر ثابت غير مؤكد." },
-  { title: "تواصل مباشر", desc: "يمكنك الاستفسار عبر واتساب عن أي تفصيل يتعلق ببرنامجك." },
+  { title: "معك من أول رسالة", desc: "نراجع معك الوجهة والمدة والسكن والنقل ونرتب برنامجك كامل." },
+  { title: "سعر واضح لبرنامجك", desc: "نخبرك بسعر موعدك وبرنامجك مباشرة عبر واتساب، بلا مفاجآت." },
+  { title: "تواصل مباشر", desc: "فريقنا يجاوبك عبر واتساب عن أي تفصيل يخص رحلتك." },
 ];
 
 export default function Testimonials() {
@@ -21,11 +21,11 @@ export default function Testimonials() {
       <div className="container relative">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           <div className="reveal order-2 lg:order-1">
-            <span className="kicker">معلومات واضحة قبل الحجز</span>
+            <span className="kicker">راحة بالك أولاً</span>
             <h2 className="mt-5 text-3xl md:text-5xl font-bold text-[var(--ivory)] leading-[1.3]">
-              اسأل عن تفاصيل البرنامج،
+              ابدأ برسالة واتساب،
               <br />
-              <span className="font-light text-[var(--gold-soft)]">ثم اختر ما يناسبك</span>
+              <span className="font-light text-[var(--gold-soft)]">وخلّ الترتيب علينا</span>
             </h2>
 
             <div className="mt-10 space-y-7">

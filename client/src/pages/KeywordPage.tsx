@@ -153,7 +153,7 @@ export default function KeywordPage({ page }: { page: KeywordPageData }) {
         <section className="py-16 bg-[var(--emerald-deep)]">
           <div className="container max-w-3xl text-center">
             <h2 className="text-2xl md:text-3xl font-bold text-[var(--ivory)]">جاهز تبدأ؟ راسلنا الآن</h2>
-            <p className="mt-4 text-[var(--ivory)]/70 leading-loose">أرسل لنا المدة والوجهة وعدد المسافرين، ونراجع معك البرنامج المتاح والسعر قبل أي تأكيد.</p>
+            <p className="mt-4 text-[var(--ivory)]/70 leading-loose">أرسل لنا المدة والوجهة وعدد المسافرين، ونرتب لك برنامجك كاملًا عبر واتساب.</p>
             <a
               href={waLink(page.whatsappMessage)}
               target="_blank"

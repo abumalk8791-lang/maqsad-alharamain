@@ -9,8 +9,8 @@ import WhatsAppIcon from "./WhatsAppIcon";
 const STEPS = [
   { num: "01", title: "اختر المدة والوجهة", desc: "حدد ما إذا كنت تبحث عن مكة أو مكة والمدينة، والمدة المناسبة لك." },
   { num: "02", title: "أرسل تفاصيلك", desc: "أخبرنا بعدد المسافرين والموعد الذي تفضله عبر واتساب." },
-  { num: "03", title: "راجع المتاح", desc: "نوضح لك البرنامج والموعد والسكن والنقل والسعر المتاحين." },
-  { num: "04", title: "أكد الحجز", desc: "بعد الاتفاق، نرسل لك معلومات التجمع والانطلاق المؤكدة." },
+  { num: "03", title: "نرتب برنامجك", desc: "نراجع معك البرنامج والموعد والسكن والنقل والسعر." },
+  { num: "04", title: "أكد الحجز", desc: "بعد الاتفاق، نرسل لك معلومات التجمع والانطلاق." },
 ];
 
 export default function Journey() {
@@ -25,7 +25,7 @@ export default function Journey() {
         <SectionHeading
           kicker="كيف تحجز؟"
           title="احجز رحلتك بخطوات واضحة"
-          subtitle="نراجع التفاصيل معك قبل التأكيد، حتى تعرف ما يشمله البرنامج وما يتوفر في موعدك."
+          subtitle="أربع خطوات تفصلك عن رحلتك، وفريقنا معك في كل خطوة."
           center
         />
 
@@ -59,7 +59,7 @@ export default function Journey() {
             className="inline-flex items-center gap-3 px-9 py-4 rounded-full bg-[var(--emerald-deep)] text-[var(--ivory)] font-bold text-lg transition-transform duration-200 hover:scale-[1.03] active:scale-95 shadow-[0_12px_36px_rgba(11,61,46,0.3)]"
           >
             <WhatsAppIcon className="w-5 h-5" />
-            اسأل عن البرنامج المتاح
+            ابدأ الحجز عبر واتساب
           </a>
         </div>
       </div>

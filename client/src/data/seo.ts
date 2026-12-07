@@ -18,7 +18,7 @@ export const BUSINESS_JSONLD = {
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/maqsad-logo_2fe7c87d.png`,
   image: DEFAULT_OG_IMAGE,
-  description: "مقصد الحرمين يقدم برامج عمرة من الرياض إلى مكة والمدينة تشمل النقل بالحافلات والإقامة الفندقية، مع توضيح تفاصيل البرنامج المتاحة قبل الحجز.",
+  description: "مقصد الحرمين يقدم برامج عمرة من الرياض إلى مكة والمدينة تشمل النقل بالحافلات والإقامة الفندقية بمدد 3 أو 5 أو 7 أيام.",
   telephone: "+966541739626",
   contactPoint: {
     "@type": "ContactPoint",
@@ -89,7 +89,7 @@ export const SEO_ROUTES: Record<string, RouteSeo> = {};
 SEO_ROUTES["/"] = {
   path: "/",
   title: "عمرة من الرياض إلى مكة والمدينة | مقصد الحرمين",
-  description: "برامج عمرة من الرياض إلى مكة والمدينة تشمل النقل بالحافلات والإقامة الفندقية. اسأل عن باقات 3 أو 5 أو 7 أيام، والفندق والموعد المتاحين قبل الحجز.",
+  description: "برامج عمرة من الرياض إلى مكة والمدينة تشمل النقل بالحافلات والإقامة الفندقية. باقات 3 أو 5 أو 7 أيام، تواصل معنا عبر واتساب واختر برنامجك.",
   priority: 1.0,
   changefreq: "weekly",
   jsonLd: undefined, // الصفحة الرئيسية تحتفظ بكتل JSON-LD الموجودة في القالب
@@ -119,7 +119,7 @@ for (const hotel of HOTELS_CORE) {
   SEO_ROUTES[path] = {
     path,
     title: `${hotel.name} | فنادق برامج العمرة من الرياض — مقصد الحرمين`,
-    description: `${hotel.name} في ${hotel.location}، ضمن خيارات الإقامة في برامج العمرة من الرياض لدى مقصد الحرمين. اسأل عن التوفر وتفاصيل الإقامة قبل الحجز.`,
+    description: `${hotel.name} في ${hotel.location}، ضمن خيارات الإقامة في برامج العمرة من الرياض لدى مقصد الحرمين. اسأل عن التوفر عبر واتساب.`,
     priority: 0.6,
     changefreq: "monthly",
     jsonLd: [

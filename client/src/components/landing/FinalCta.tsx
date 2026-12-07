@@ -17,11 +17,11 @@ export default function FinalCta() {
 
       <div className="relative z-10 container text-center">
         <div className="reveal">
-          <span className="kicker justify-center !text-[var(--gold-soft)]">هل تريد معرفة البرنامج المتاح؟</span>
+          <span className="kicker justify-center !text-[var(--gold-soft)]">جاهز تبدأ رحلتك؟</span>
           <h2 className="mt-5 text-3xl md:text-6xl font-bold text-white [text-shadow:0_2px_20px_rgba(0,0,0,0.5)]">
             اسألنا عن رحلتك من الرياض
           </h2>
-          <p className="mt-5 text-lg md:text-2xl text-white/80 font-light">أرسل المدة والوجهة وعدد المسافرين، ونراجع معك الخيارات المتاحة.</p>
+          <p className="mt-5 text-lg md:text-2xl text-white/80 font-light">أرسل المدة والوجهة وعدد المسافرين، ونرتب لك برنامجك كامل.</p>
 
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
             <a

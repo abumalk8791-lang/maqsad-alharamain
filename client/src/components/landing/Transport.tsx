@@ -9,7 +9,7 @@ const FLEET = [
   { src: ASSETS.bus1, label: "حافلة ضمن النقل البري من الرياض" },
   { src: ASSETS.bus2, label: "نقل بالحافلات ضمن برنامج العمرة" },
   { src: ASSETS.bus3, label: "حافلة لرحلات العمرة من الرياض" },
-  { src: ASSETS.bus4, label: "نقل بري وفق البرنامج المتاح" },
+  { src: ASSETS.bus4, label: "نقل بري مريح لرحلات العمرة" },
   { src: ASSETS.bus5, label: "صورة من حافلات برامج العمرة" },
   { src: ASSETS.bus6, label: "حافلة ضمن رحلة عمرة من الرياض" },
 ];
@@ -26,7 +26,7 @@ export default function Transport() {
         <SectionHeading
           kicker="المواصلات من الرياض"
           title="نقل بالحافلات ضمن برنامج العمرة"
-          subtitle="نتحقق معك من نقطة التجمع والوجهة وموعد الانطلاق قبل الحجز، ثم نرسل المعلومات المؤكدة وفق البرنامج المتاح."
+          subtitle="حافلات حديثة تنطلق من الرياض بمواقف راحة وصلاة في الطريق، وتصلك تفاصيل التجمع والانطلاق قبل رحلتك."
           light
         />
 
@@ -53,7 +53,7 @@ export default function Transport() {
         </div>
 
         <div className="reveal mt-16 flex flex-wrap justify-center gap-x-12 gap-y-4">
-          {["نقطة تجمع وموعد بحسب البرنامج", "نقل بالحافلات من الرياض", "تأكيد معلومات الانطلاق قبل الرحلة", "تواصل مباشر للاستفسار"].map((point) => (
+          {["نقطة تجمع واضحة من الرياض", "حافلات حديثة ومجهزة", "تفاصيل الانطلاق تصلك مبكرًا", "فريقنا على واتساب لأي استفسار"].map((point) => (
             <span key={point} className="flex items-center gap-2 text-[var(--ivory)]/85 text-sm md:text-base">
               <CheckCircle2 className="w-5 h-5 text-[var(--gold)]" />
               {point}

@@ -6,8 +6,8 @@ import { ASSETS } from "@/lib/brand";
 const ITEMS = [
   { num: "01", title: "الوجهة والمدة" },
   { num: "02", title: "النقل من الرياض" },
-  { num: "03", title: "الفندق المتاح" },
-  { num: "04", title: "تأكيد التفاصيل" },
+  { num: "03", title: "الفندق" },
+  { num: "04", title: "موعد الانطلاق" },
 ];
 
 export default function Experience() {
@@ -29,10 +29,10 @@ export default function Experience() {
             <div className="reveal">
               <span className="kicker">تفاصيل الرحلة</span>
               <h2 className="mt-4 text-3xl md:text-5xl font-bold text-[var(--emerald-deep)]">
-                ما الذي تسأل عنه قبل الحجز؟
+                كيف تخطط لرحلتك؟
               </h2>
               <p className="mt-5 text-lg text-[var(--charcoal)]/70 leading-loose">
-                ابدأ بالوجهة والمدة، ثم اسأل عن النقل والفندق والموعد والسعر المتاحين لبرنامجك.
+                ابدأ بالوجهة والمدة، واسألنا عن النقل والفندق والموعد والسعر، ونرتب لك الباقي.
               </p>
             </div>
 

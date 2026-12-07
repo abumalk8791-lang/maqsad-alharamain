@@ -81,7 +81,7 @@ export default function QuickBooking() {
               className="flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-[var(--emerald-deep)] text-[var(--ivory)] font-semibold transition-transform duration-200 hover:scale-[1.02] active:scale-95"
             >
               <Search className="w-4 h-4" />
-              اسأل عن المتاح
+              اسأل عن برنامجك
             </button>
           </div>
         </div>

@@ -29,7 +29,7 @@ export default function ContactPage() {
             <span className="kicker">نرد على استفسارك</span>
             <h1 className="mt-4 text-3xl md:text-5xl font-bold text-[var(--ivory)] leading-[1.3]">تواصل معنا</h1>
             <p className="mt-5 text-[var(--ivory)]/75 text-base md:text-lg leading-loose max-w-2xl font-light">
-              املأ النموذج أو راسلنا مباشرة عبر واتساب، ونراجع معك البرنامج المتاح والسكن والسعر قبل أي تأكيد.
+              املأ النموذج أو راسلنا مباشرة عبر واتساب، ونرتب لك برنامجك: الوجهة والسكن والموعد والسعر.
             </p>
           </div>
         </section>
