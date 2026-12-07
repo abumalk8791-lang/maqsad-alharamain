@@ -203,7 +203,11 @@ function vitePluginStorageProxy(): Plugin {
   };
 }
 
-const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector(), vitePluginStorageProxy()];
+// بناء الـSSR لا يحتاج إضافات التطوير/التصحيح الخاصة بـManus
+const isSsrBuild = process.env.SSR_BUILD === "1";
+const plugins = isSsrBuild
+  ? [react(), tailwindcss()]
+  : [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector(), vitePluginStorageProxy()];
 
 export default defineConfig({
   plugins,
@@ -217,8 +221,11 @@ export default defineConfig({
   envDir: path.resolve(import.meta.dirname),
   root: path.resolve(import.meta.dirname, "client"),
   build: {
-    outDir: path.resolve(import.meta.dirname, "dist/public"),
-    emptyOutDir: true,
+    outDir: isSsrBuild
+      ? path.resolve(import.meta.dirname, "dist/ssr")
+      : path.resolve(import.meta.dirname, "dist/public"),
+    // بناء الـSSR يأتي بعد بناء العميل، فلا نفرّغ dist
+    emptyOutDir: !isSsrBuild,
   },
   server: {
     port: 3000,

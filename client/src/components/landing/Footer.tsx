@@ -9,7 +9,7 @@ export default function Footer() {
   return (
     <footer className="bg-[var(--charcoal)] text-[var(--ivory)] pt-16 pb-8">
       <div className="container">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-12 border-b border-white/10">
           <div>
             <div className="flex items-center gap-3">
               <img src={ASSETS.logo} alt="شعار مقصد الحرمين" className="w-16 h-16 object-contain" />
@@ -37,6 +37,17 @@ export default function Footer() {
                   </a>
                 </li>
               ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="صفحات الموقع">
+            <h3 className="text-[var(--gold-soft)] font-semibold mb-5 text-sm tracking-widest">صفحات تهمك</h3>
+            <ul className="space-y-3">
+              <li><a href="/umrah-from-riyadh" className="text-white/65 hover:text-[var(--gold-soft)] text-sm transition-colors">عمرة من الرياض</a></li>
+              <li><a href="/umrah-ramadan" className="text-white/65 hover:text-[var(--gold-soft)] text-sm transition-colors">عمرة رمضان</a></li>
+              <li><a href="/umrah-by-bus" className="text-white/65 hover:text-[var(--gold-soft)] text-sm transition-colors">العمرة بالباص</a></li>
+              <li><a href="/madinah-ziyarah" className="text-white/65 hover:text-[var(--gold-soft)] text-sm transition-colors">زيارة المدينة المنورة</a></li>
+              <li><a href="/contact" className="text-white/65 hover:text-[var(--gold-soft)] text-sm transition-colors">تواصل معنا</a></li>
             </ul>
           </nav>
 

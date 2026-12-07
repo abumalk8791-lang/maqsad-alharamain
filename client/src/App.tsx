@@ -1,16 +1,29 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import { Route, Router, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import KeywordPage from "./pages/KeywordPage";
+import HotelPage from "./pages/HotelPage";
+import ContactPage from "./pages/ContactPage";
+import { KEYWORD_PAGES } from "./data/keyword-pages";
 
 
-function Router() {
+function Routes() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      {Object.values(KEYWORD_PAGES).map((p) => (
+        <Route key={p.slug} path={`/${p.slug}`}>
+          {() => <KeywordPage page={p} />}
+        </Route>
+      ))}
+      <Route path={"/hotels/:slug"}>
+        {(params) => <HotelPage slug={params.slug} />}
+      </Route>
+      <Route path={"/contact"} component={ContactPage} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
@@ -23,7 +36,7 @@ function Router() {
 //   to keep consistent foreground/background color across components
 // - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
 
-function App() {
+function App({ ssrPath }: { ssrPath?: string }) {
   return (
     <ErrorBoundary>
       <ThemeProvider
@@ -32,7 +45,9 @@ function App() {
       >
         <TooltipProvider>
           <Toaster />
-          <Router />
+          <Router ssrPath={ssrPath}>
+            <Routes />
+          </Router>
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>

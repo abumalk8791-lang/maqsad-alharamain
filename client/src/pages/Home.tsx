@@ -18,6 +18,7 @@ import FAQ from "@/components/landing/FAQ";
 import FinalCta from "@/components/landing/FinalCta";
 import Footer from "@/components/landing/Footer";
 import FloatingWhatsApp from "@/components/landing/FloatingWhatsApp";
+import MobileCtaBar from "@/components/landing/MobileCtaBar";
 import { useRevealOnScroll } from "@/hooks/useReveal";
 
 export default function Home() {
@@ -42,6 +43,7 @@ export default function Home() {
       </main>
       <Footer />
       <FloatingWhatsApp />
+      <MobileCtaBar />
     </div>
   );
 }
