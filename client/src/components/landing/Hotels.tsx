@@ -19,7 +19,7 @@ export default function Hotels() {
         <SectionHeading
           kicker="فنادق مكة ضمن برامج العمرة"
           title="اسأل عن الفندق المناسب لرحلتك"
-          subtitle="هذه أسماء الفنادق ضمن برامجنا حاليًا. أخبرنا بموعدك وباقتك ونرشح لك الفندق الأنسب، ونخبرك بمسافته من الحرم."
+          subtitle="فنادق مختارة قريبة من الحرم ضمن برامجنا. أخبرنا بموعدك وباقتك ونرشح لك الفندق الأنسب."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">

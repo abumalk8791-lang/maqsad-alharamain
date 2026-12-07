@@ -50,7 +50,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-[var(--emerald-deep)]/90" />
 
       <div className="relative z-10 container text-center pt-28 pb-40">
-        <p className="kicker justify-center !text-[var(--gold-soft)] hero-copy-enter hero-copy-delay-1">عمرة من الرياض • مكة والمدينة حسب البرنامج • إقامة ونقل</p>
+        <p className="kicker justify-center !text-[var(--gold-soft)] hero-copy-enter hero-copy-delay-1">انطلاق يومي من الرياض • مكة والمدينة • إقامة ونقل</p>
         <h1 className="mt-6 text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight [text-shadow:0_2px_24px_rgba(0,0,0,0.5)] hero-title-fade-down">
           عمرة من الرياض إلى مكة والمدينة
           <br />
