@@ -99,5 +99,8 @@ export function scrollToSection(id: string) {
   const el = document.getElementById(id);
   if (el) {
     el.scrollIntoView({ behavior: "smooth", block: "start" });
+  } else {
+    // في الصفحات الداخلية: نعود للرئيسية مع الهاش
+    window.location.href = `/#${id}`;
   }
 }

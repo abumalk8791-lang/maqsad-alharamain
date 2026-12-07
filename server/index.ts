@@ -1,4 +1,5 @@
 import express from "express";
+import fs from "fs";
 import { createServer } from "http";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -25,6 +26,31 @@ async function startServer() {
     process.env.NODE_ENV === "production"
       ? path.resolve(__dirname, "public")
       : path.resolve(__dirname, "..", "dist", "public");
+
+  // الصفحات المُسبقة التصيير (prerender): قدّم ملفها مباشرة على المسار النظيف
+  // بدون إعادة توجيه بشرطة مائلة، حتى يطابق العنوان الـcanonical
+  const prerendered = new Map<string, string>();
+  const collectPrerendered = (dir: string, prefix: string) => {
+    if (!fs.existsSync(dir)) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const sub = path.join(dir, entry.name);
+      const indexFile = path.join(sub, "index.html");
+      if (fs.existsSync(indexFile)) {
+        prerendered.set(`${prefix}/${entry.name}`, indexFile);
+      }
+      collectPrerendered(sub, `${prefix}/${entry.name}`);
+    }
+  };
+  collectPrerendered(staticPath, "");
+
+  app.use((req, res, next) => {
+    const file = prerendered.get(req.path.replace(/\/$/, "") || "/");
+    if (file && req.path !== "/") {
+      return res.sendFile(file);
+    }
+    next();
+  });
 
   app.use(express.static(staticPath));
 

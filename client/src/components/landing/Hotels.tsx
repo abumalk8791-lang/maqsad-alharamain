@@ -2,67 +2,14 @@
  * الفنادق: صور حقيقية مع رسائل تركز على الراحة والخصوصية العائلية
  */
 import { ASSETS, waLink } from "@/lib/brand";
+import { HOTELS_CORE } from "@/data/hotels-core";
 import SectionHeading from "./SectionHeading";
 import { CheckCircle2, MapPin, Star } from "lucide-react";
 
-const HOTELS = [
-  {
-    name: "فندق ضيافة الرجاء",
-    location: "إبراهيم الخليل - مكة المكرمة",
-    features: ["فندق ضمن خيارات الإقامة المتاحة", "تتحدد الإتاحة بحسب البرنامج والموعد", "اسألنا عن تفاصيل السكن قبل الحجز"],
-    image: ASSETS.hotel1,
-    tag: "خيار إقامة",
-  },
-  {
-    name: "فندق فلسطين",
-    location: "شارع إبراهيم الخليل - مكة المكرمة",
-    features: ["فندق ضمن خيارات الإقامة المتاحة", "نؤكد الفندق المتاح عند مراجعة البرنامج", "نوضح التفاصيل قبل تأكيد الحجز"],
-    image: ASSETS.hotel2,
-    tag: "خيار إقامة",
-  },
-  {
-    name: "فندق مكة ميلينيوم",
-    location: "أبراج البيت – مكة المكرمة",
-    features: ["فندق ضمن خيارات الإقامة المتاحة", "يتغير التوفر بحسب تاريخ الرحلة", "تواصل معنا لمعرفة تفاصيل البرنامج"],
-    image: ASSETS.hotel3,
-    tag: "خيار إقامة",
-  },
-  {
-    name: "فندق منى كونكورد",
-    location: "العزيزية – مكة المكرمة",
-    features: ["فندق ضمن خيارات الإقامة المتاحة", "تصنيف الفندق: ٤ نجوم", "نؤكد التوفر وتفاصيل الإقامة عند الاستفسار"],
-    image: ASSETS.hotel4,
-    tag: "٤ نجوم",
-  },
-  {
-    name: "فندق فوكو",
-    location: "إبراهيم الخليل – مكة المكرمة",
-    features: ["فندق ضمن خيارات الإقامة المتاحة", "تصنيف الفندق: ٥ نجوم", "نؤكد التوفر وتفاصيل الإقامة عند الاستفسار"],
-    image: ASSETS.hotel5,
-    tag: "٥ نجوم",
-  },
-  {
-    name: "فندق العليان الذهبي",
-    location: "شارع إبراهيم الخليل – مكة المكرمة",
-    features: ["فندق ضمن خيارات الإقامة المتاحة", "تصنيف الفندق: ٤ نجوم", "نؤكد التوفر وتفاصيل الإقامة عند الاستفسار"],
-    image: ASSETS.hotel6,
-    tag: "٤ نجوم",
-  },
-  {
-    name: "فندق هوليدي إن العزيزية",
-    location: "العزيزية – مكة المكرمة",
-    features: ["فندق ضمن خيارات الإقامة المتاحة", "تصنيف الفندق: ٥ نجوم", "نؤكد التوفر وتفاصيل الإقامة عند الاستفسار"],
-    image: ASSETS.hotel7,
-    tag: "٥ نجوم",
-  },
-  {
-    name: "فندق قصر رزق",
-    location: "إبراهيم الخليل – مكة المكرمة",
-    features: ["فندق ضمن خيارات الإقامة المتاحة", "تصنيف الفندق: ٤ نجوم", "نؤكد التوفر وتفاصيل الإقامة عند الاستفسار"],
-    image: ASSETS.hotel8,
-    tag: "٤ نجوم",
-  },
-];
+const HOTELS = HOTELS_CORE.map((h) => ({
+  ...h,
+  image: (ASSETS as unknown as Record<string, string>)[h.imageKey],
+}));
 
 export default function Hotels() {
   return (
@@ -97,7 +44,9 @@ export default function Hotels() {
               </div>
 
               <div className="p-6">
-                <h3 className="text-xl font-bold text-[var(--emerald-deep)] mb-1">{hotel.name}</h3>
+                <h3 className="text-xl font-bold text-[var(--emerald-deep)] mb-1">
+                  <a href={`/hotels/${hotel.slug}`} className="hover:text-[var(--gold)] transition-colors">{hotel.name}</a>
+                </h3>
                 <p className="flex items-center gap-1.5 text-[var(--charcoal)]/60 text-sm mb-4">
                   <MapPin className="w-4 h-4 text-[var(--gold)]" />
                   {hotel.location}

@@ -8,7 +8,7 @@ const PHONE_TEL = "+966541739626";
 
 export default function FloatingWhatsApp() {
   return (
-    <div className="fixed bottom-5 left-5 z-50 flex flex-col items-start gap-3">
+    <div className="fixed bottom-5 left-5 z-50 hidden lg:flex flex-col items-start gap-3">
       {/* زر الاتصال — فوق الواتساب */}
       <a
         href={`tel:${PHONE_TEL}`}
