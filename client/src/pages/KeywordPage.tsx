@@ -68,6 +68,33 @@ export default function KeywordPage({ page }: { page: KeywordPageData }) {
         <section className="py-16 md:py-20">
           <div className="container max-w-4xl">
             <p className="text-lg md:text-xl leading-loose text-[var(--charcoal)]/85">{page.intro}</p>
+
+            {page.slug === "umrah-from-riyadh" && (
+              <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="bg-white rounded-2xl border border-[var(--gold)]/30 p-5 text-center shadow-sm">
+                  <span className="inline-block text-xs font-bold text-[var(--gold)] mb-1">عرض العزاب</span>
+                  <p className="text-lg font-bold text-[var(--emerald-deep)]">يبدأ من 99 ريال</p>
+                  <p className="text-xs text-[var(--charcoal)]/70 mt-1">نقل بالباص + سكن فندقي</p>
+                </div>
+                <div className="bg-white rounded-2xl border border-[var(--gold)]/30 p-5 text-center shadow-sm">
+                  <span className="inline-block text-xs font-bold text-[var(--gold)] mb-1">عروض العوائل</span>
+                  <p className="text-lg font-bold text-[var(--emerald-deep)]">أسعار خاصة للعوائل</p>
+                  <p className="text-xs text-[var(--charcoal)]/70 mt-1">غرف عائلية وخصوصية تامة</p>
+                </div>
+                <div className="bg-white rounded-2xl border border-[var(--gold)]/30 p-5 text-center shadow-sm">
+                  <span className="inline-block text-xs font-bold text-[var(--gold)] mb-1">رحلات VIP</span>
+                  <p className="text-lg font-bold text-[var(--emerald-deep)]">كل اثنين وخميس</p>
+                  <p className="text-xs text-[var(--charcoal)]/70 mt-1">حافلات وفنادق فئة أعلى</p>
+                </div>
+                <div className="bg-white rounded-2xl border border-[var(--gold)]/30 p-5 text-center shadow-sm">
+                  <span className="inline-block text-xs font-bold text-[var(--gold)] mb-1">الانطلاق من الرياض</span>
+                  <p className="text-lg font-bold text-[var(--emerald-deep)]">طوال الأسبوع</p>
+                  <p className="text-xs text-[var(--charcoal)]/70 mt-1">
+                    <a href="/hotels" className="underline hover:text-[var(--emerald-deep)]">استعرض فنادق مكة</a>
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
         </section>
 

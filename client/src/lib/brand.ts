@@ -31,14 +31,17 @@ import img_qasr_rizq_ibrahim_khalil from "@/assets/qasr-rizq-ibrahim-khalil.webp
  */
 
 export const WHATSAPP_NUMBERS = {
-  primary: "966541739626",
-  secondary: "966562279674",
+  primary: "966545247616",
 };
 
 export const PHONE_DISPLAY = {
-  primary: "0541739626",
-  secondary: "0562279674",
+  primary: "0545247616",
 };
+
+export const PHONE_TEL = "+966545247616";
+
+export const GOOGLE_MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=%D9%85%D9%82%D8%B5%D8%AF+%D8%A7%D9%84%D8%AD%D8%B1%D9%85%D9%8A%D9%86+%D9%84%D9%84%D8%B9%D9%85%D8%B1%D8%A9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6";
 
 export const WHATSAPP_MESSAGE =
   "السلام عليكم ورحمة الله وبركاته، أود الاستفسار عن برامج العمرة والزيارة المتاحة من الرياض لدى مقصد الحرمين. أرجو تزويدي بالوجهات والمدد المتاحة وخيارات الإقامة والنقل والسعر الحالي وطريقة الحجز. وشكراً لكم.";
@@ -86,13 +89,22 @@ export const ASSETS = {
 };
 
 export const NAV_LINKS = [
-  { id: "hero", label: "الرئيسية" },
-  { id: "programs", label: "البرامج" },
-  { id: "hotels", label: "الفنادق" },
-  { id: "transport", label: "النقل" },
-  { id: "why-us", label: "لماذا نحن" },
-  { id: "booking", label: "طريقة الحجز" },
-  { id: "contact", label: "تواصل معنا" },
+  { href: "/", label: "الرئيسية" },
+  { href: "/umrah-from-riyadh", label: "عمرة من الرياض" },
+  { href: "/hotels", label: "فنادق مكة" },
+  { href: "/umrah-by-bus", label: "العمرة بالباص" },
+  { href: "/umrah-ramadan", label: "عمرة رمضان" },
+  { href: "/madinah-ziyarah", label: "زيارة المدينة" },
+  { href: "/contact", label: "تواصل معنا" },
+];
+
+export const HOME_SECTION_LINKS = [
+  { id: "programs", label: "العروض والباقات" },
+  { id: "hotels", label: "فنادق مكة" },
+  { id: "transport", label: "النقل بالحافلات" },
+  { id: "why-us", label: "لماذا مقصد الحرمين" },
+  { id: "booking", label: "خطوات الحجز" },
+  { id: "faq", label: "الأسئلة الشائعة" },
 ];
 
 export function scrollToSection(id: string) {
@@ -100,7 +112,6 @@ export function scrollToSection(id: string) {
   if (el) {
     el.scrollIntoView({ behavior: "smooth", block: "start" });
   } else {
-    // في الصفحات الداخلية: نعود للرئيسية مع الهاش
     window.location.href = `/#${id}`;
   }
 }

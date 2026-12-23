@@ -99,6 +99,27 @@ async function main() {
     console.log(`✓ ${routePath} -> ${path.relative(process.cwd(), outPath)} (${appHtml.length} حرفًا من المحتوى)`);
   }
 
+  // صفحة 404 ثابتة بوسم noindex للاستجابات الحقيقية 404 من السيرفر
+  let notFoundHtml = template;
+  const notFoundAppHtml = render("/404");
+  notFoundHtml = replaceOnce(
+    notFoundHtml,
+    /<title>[\s\S]*?<\/title>/,
+    `<title>الصفحة غير موجودة | مقصد الحرمين</title>`,
+    "404 title"
+  );
+  notFoundHtml = replaceOnce(
+    notFoundHtml,
+    /<meta name="robots" content="[^"]*" \/>/,
+    `<meta name="robots" content="noindex, follow" />`,
+    "404 robots"
+  );
+  notFoundHtml = notFoundHtml.replace(/<link rel="canonical" href="[^"]*" \/>/, "");
+  notFoundHtml = notFoundHtml.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
+  notFoundHtml = notFoundHtml.replace('<div id="root"></div>', () => `<div id="root">${notFoundAppHtml}</div>`);
+  fs.writeFileSync(path.join(DIST_PUBLIC, "404.html"), notFoundHtml);
+  console.log(`✓ /404 -> dist/public/404.html (${notFoundAppHtml.length} حرفًا)`);
+
   // sitemap.xml بتاريخ اليوم
   const lastmod = new Date().toISOString().slice(0, 10);
   fs.writeFileSync(path.join(DIST_PUBLIC, "sitemap.xml"), buildSitemapXml(lastmod));

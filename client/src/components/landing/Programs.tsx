@@ -51,11 +51,35 @@ export default function Programs() {
       <span className="deco-ring float-slow w-64 h-64 -bottom-28 -left-20 hidden md:block" />
       <div className="container relative">
         <SectionHeading
-          kicker="باقات العمرة من الرياض"
+          kicker="عروض وباقات العمرة من الرياض"
           title="اختر الباقة التي تناسب احتياجك"
-          subtitle="قارن بين البرنامج الاقتصادي وVIP واختر ما يناسبك، وفريقنا على واتساب يجاوبك عن المدة والفندق والسعر."
+          subtitle="رحلات يومية طوال الأسبوع من الرياض — تبدأ الأسعار من 99 ريالًا للعزاب، مع أسعار خاصة للعوائل ورحلات VIP كل اثنين وخميس."
           center
         />
+
+        {/* شريط العروض والأسعار السريعة */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto mb-10">
+          <div className="bg-white rounded-2xl border border-[var(--gold)]/30 p-5 text-center shadow-sm">
+            <span className="inline-block text-xs font-bold text-[var(--gold)] mb-1">عرض العزاب</span>
+            <p className="text-xl font-bold text-[var(--emerald-deep)]">يبدأ من 99 ريال</p>
+            <p className="text-xs text-[var(--charcoal)]/70 mt-1">نقل بالحافلات وإقامة فندقية</p>
+          </div>
+          <div className="bg-white rounded-2xl border border-[var(--gold)]/30 p-5 text-center shadow-sm">
+            <span className="inline-block text-xs font-bold text-[var(--gold)] mb-1">عروض العوائل</span>
+            <p className="text-xl font-bold text-[var(--emerald-deep)]">أسعار خاصة للعوائل</p>
+            <p className="text-xs text-[var(--charcoal)]/70 mt-1">غرف عائلية وخصوصية كاملة</p>
+          </div>
+          <div className="bg-white rounded-2xl border border-[var(--gold)]/30 p-5 text-center shadow-sm">
+            <span className="inline-block text-xs font-bold text-[var(--gold)] mb-1">رحلات VIP</span>
+            <p className="text-xl font-bold text-[var(--emerald-deep)]">كل اثنين وخميس</p>
+            <p className="text-xs text-[var(--charcoal)]/70 mt-1">راحة أعلى وفنادق مختارة</p>
+          </div>
+          <div className="bg-white rounded-2xl border border-[var(--gold)]/30 p-5 text-center shadow-sm">
+            <span className="inline-block text-xs font-bold text-[var(--gold)] mb-1">مواعيد الانطلاق</span>
+            <p className="text-xl font-bold text-[var(--emerald-deep)]">طوال أيام الأسبوع</p>
+            <p className="text-xs text-[var(--charcoal)]/70 mt-1">برامج 3 و5 و7 أيام من الرياض</p>
+          </div>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
           {PROGRAMS.map((program, i) => (
@@ -98,6 +122,15 @@ export default function Programs() {
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="mt-10 text-center">
+          <a
+            href="/umrah-from-riyadh"
+            className="inline-flex items-center gap-2 px-7 py-3 rounded-full border border-[var(--emerald-deep)]/30 text-[var(--emerald-deep)] font-semibold text-sm hover:bg-[var(--emerald-deep)] hover:text-[var(--gold-soft)] transition-colors"
+          >
+            اطّلع على تفاصيل برامج العمرة من الرياض
+          </a>
         </div>
 
       </div>

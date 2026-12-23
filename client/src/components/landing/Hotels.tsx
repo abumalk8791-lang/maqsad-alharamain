@@ -61,17 +61,34 @@ export default function Hotels() {
                   ))}
                 </ul>
 
-                <a
-                  href={waLink(`السلام عليكم، أرغب في معرفة توفر ${hotel.name} ضمن برنامج عمرة من الرياض لدى مقصد الحرمين.`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex justify-center items-center py-3.5 px-6 rounded-xl bg-[var(--emerald-deep)] text-[var(--gold-soft)] font-bold transition-all hover:bg-[var(--charcoal)] hover:shadow-lg active:scale-95"
-                >
-                  اسأل عن توفر الفندق
-                </a>
+                <div className="space-y-2.5">
+                  <a
+                    href={`/hotels/${hotel.slug}`}
+                    className="w-full inline-flex justify-center items-center py-3 px-5 rounded-xl bg-[var(--emerald-deep)] text-[var(--gold-soft)] font-bold text-sm transition-all hover:bg-[var(--charcoal)] hover:shadow-lg active:scale-95"
+                  >
+                    عرض تفاصيل الفندق
+                  </a>
+                  <a
+                    href={waLink(`السلام عليكم، أرغب في معرفة توفر ${hotel.name} ضمن برنامج عمرة من الرياض لدى مقصد الحرمين.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex justify-center items-center py-2.5 px-5 rounded-xl border border-[var(--gold)]/40 text-[var(--emerald-deep)] font-semibold text-sm transition-all hover:bg-[var(--gold)]/10 active:scale-95"
+                  >
+                    اسأل عن توفر الفندق
+                  </a>
+                </div>
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="mt-12 text-center">
+          <a
+            href="/hotels"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border-2 border-[var(--emerald-deep)] text-[var(--emerald-deep)] font-bold text-sm hover:bg-[var(--emerald-deep)] hover:text-[var(--gold-soft)] transition-colors"
+          >
+            استعرض دليل فنادق مكة بالكامل
+          </a>
         </div>
       </div>
     </section>
