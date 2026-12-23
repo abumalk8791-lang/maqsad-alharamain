@@ -54,9 +54,13 @@ async function startServer() {
 
   app.use(express.static(staticPath));
 
-  // Handle client-side routing - serve index.html for all routes
+  // Unknown routes return a real HTTP 404 status with the Arabic 404 page
   app.get("*", (_req, res) => {
-    res.sendFile(path.join(staticPath, "index.html"));
+    const notFoundFile = path.join(staticPath, "404.html");
+    if (fs.existsSync(notFoundFile)) {
+      return res.status(404).sendFile(notFoundFile);
+    }
+    return res.status(404).sendFile(path.join(staticPath, "index.html"));
   });
 
   const port = process.env.PORT || 3000;

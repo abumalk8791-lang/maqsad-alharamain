@@ -6,6 +6,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import KeywordPage from "./pages/KeywordPage";
+import HotelsPage from "./pages/HotelsPage";
 import HotelPage from "./pages/HotelPage";
 import ContactPage from "./pages/ContactPage";
 import { KEYWORD_PAGES } from "./data/keyword-pages";
@@ -20,6 +21,7 @@ function Routes() {
           {() => <KeywordPage page={p} />}
         </Route>
       ))}
+      <Route path={"/hotels"} component={HotelsPage} />
       <Route path={"/hotels/:slug"}>
         {(params) => <HotelPage slug={params.slug} />}
       </Route>

@@ -1,15 +1,17 @@
 /**
  * Royal Serenity — Sticky premium header
- * شفاف فوق الـHero ثم زمردي معتم عند التمرير — hamburger على الهاتف
+ * شفاف فوق الـHero ثم زمردي معتم عند التمرير — روابط صفحات مستقلة + قائمة هاتف
  */
 import { useEffect, useState } from "react";
+import { useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
-import { ASSETS, NAV_LINKS, scrollToSection, waLink } from "@/lib/brand";
+import { ASSETS, NAV_LINKS, waLink } from "@/lib/brand";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [location] = useLocation();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -18,9 +20,9 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const go = (id: string) => {
-    setOpen(false);
-    scrollToSection(id);
+  const isActive = (href: string) => {
+    if (href === "/") return location === "/";
+    return location === href || location.startsWith(`${href}/`);
   };
 
   return (
@@ -32,7 +34,7 @@ export default function Header() {
       }`}
     >
       <div className="container flex items-center justify-between h-20">
-        <a href="#hero" onClick={(e) => { e.preventDefault(); go("hero"); }} className="flex items-center gap-3" aria-label="مقصد الحرمين — الرئيسية">
+        <a href="/" className="flex items-center gap-3" aria-label="مقصد الحرمين — الرئيسية">
           <img src={ASSETS.logo} alt="شعار مقصد الحرمين" className="w-14 h-14 object-contain" />
           <span className="flex flex-col items-start leading-tight">
             <span className="text-[var(--ivory)] font-bold text-xl">مقصد الحرمين</span>
@@ -40,13 +42,17 @@ export default function Header() {
           </span>
         </a>
 
-        <nav className="hidden lg:flex items-center gap-7" aria-label="التنقل الرئيسي">
+        <nav className="hidden lg:flex items-center gap-6" aria-label="التنقل الرئيسي">
           {NAV_LINKS.map((l) => (
             <a
-              key={l.id}
-              href={`#${l.id}`}
-              onClick={(e) => { e.preventDefault(); go(l.id); }}
-              className="text-[var(--ivory)]/85 hover:text-[var(--gold)] text-sm font-medium transition-colors duration-200"
+              key={l.href}
+              href={l.href}
+              aria-current={isActive(l.href) ? "page" : undefined}
+              className={`text-sm font-medium transition-colors duration-200 ${
+                isActive(l.href)
+                  ? "text-[var(--gold)] font-semibold"
+                  : "text-[var(--ivory)]/85 hover:text-[var(--gold)]"
+              }`}
             >
               {l.label}
             </a>
@@ -79,10 +85,15 @@ export default function Header() {
           <nav className="flex flex-col" aria-label="قائمة الهاتف">
             {NAV_LINKS.map((l) => (
               <a
-                key={l.id}
-                href={`#${l.id}`}
-                onClick={(e) => { e.preventDefault(); go(l.id); }}
-                className="text-[var(--ivory)]/90 hover:text-[var(--gold)] text-base font-medium py-3.5 text-right border-b border-white/5 transition-colors"
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                aria-current={isActive(l.href) ? "page" : undefined}
+                className={`text-base font-medium py-3.5 text-right border-b border-white/5 transition-colors ${
+                  isActive(l.href)
+                    ? "text-[var(--gold)] font-semibold"
+                    : "text-[var(--ivory)]/90 hover:text-[var(--gold)]"
+                }`}
               >
                 {l.label}
               </a>

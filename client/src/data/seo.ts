@@ -18,11 +18,12 @@ export const BUSINESS_JSONLD = {
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/maqsad-logo_2fe7c87d.png`,
   image: DEFAULT_OG_IMAGE,
-  description: "مقصد الحرمين يقدم برامج عمرة من الرياض إلى مكة والمدينة تشمل النقل بالحافلات والإقامة الفندقية بمدد 3 أو 5 أو 7 أيام.",
-  telephone: "+966541739626",
+  description: "مقصد الحرمين يقدم برامج عمرة من الرياض إلى مكة والمدينة تشمل النقل بالحافلات والإقامة الفندقية بمدد 3 أو 5 أو 7 أيام، بأسعار تبدأ من 99 ريالًا للعزاب وعروض خاصة للعوائل ورحلات VIP كل اثنين وخميس.",
+  telephone: "+966545247616",
+  hasMap: "https://www.google.com/maps/search/?api=1&query=%D9%85%D9%82%D8%B5%D8%AF+%D8%A7%D9%84%D8%AD%D8%B1%D9%85%D9%8A%D9%86+%D9%84%D9%84%D8%B9%D9%85%D8%B1%D8%A9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6",
   contactPoint: {
     "@type": "ContactPoint",
-    telephone: "+966541739626",
+    telephone: "+966545247616",
     contactType: "customer service",
     availableLanguage: ["Arabic"],
   },
@@ -67,8 +68,8 @@ function faqJsonLd(faqs: { q: string; a: string }[]) {
 
 const KEYWORD_META: Record<string, { title: string; description: string }> = {
   "umrah-from-riyadh": {
-    title: "عمرة من الرياض | برامج 3 و5 و7 أيام بالحافلات — مقصد الحرمين",
-    description: "برامج عمرة من الرياض إلى مكة والمدينة بالحافلات الحديثة مع إقامة فندقية ومدد 3 أو 5 أو 7 أيام. تبدأ الأسعار من 99 ريالًا للفرد. انطلاق يومي من الرياض، اسأل عبر واتساب.",
+    title: "عمرة من الرياض | برامج 3 و5 و7 أيام تبدأ من 99 ريال — مقصد الحرمين",
+    description: "برامج عمرة من الرياض إلى مكة والمدينة بالحافلات مع إقامة فندقية طوال الأسبوع: تبدأ من 99 ريالًا للعزاب، أسعار خاصة للعوائل، ورحلات VIP كل اثنين وخميس.",
   },
   "umrah-ramadan": {
     title: "عمرة رمضان من الرياض | خطط مبكرًا لموسم رمضان — مقصد الحرمين",
@@ -89,7 +90,7 @@ export const SEO_ROUTES: Record<string, RouteSeo> = {};
 SEO_ROUTES["/"] = {
   path: "/",
   title: "عمرة من الرياض إلى مكة والمدينة | مقصد الحرمين",
-  description: "برامج عمرة من الرياض إلى مكة والمدينة تشمل النقل بالحافلات والإقامة الفندقية. باقات 3 أو 5 أو 7 أيام، تواصل معنا عبر واتساب واختر برنامجك.",
+  description: "برامج عمرة يومية من الرياض إلى مكة والمدينة بالحافلات وإقامة فندقية — تبدأ من 99 ريالًا للعزاب، أسعار خاصة للعوائل، ورحلات VIP كل اثنين وخميس.",
   priority: 1.0,
   changefreq: "weekly",
   jsonLd: undefined, // الصفحة الرئيسية تحتفظ بكتل JSON-LD الموجودة في القالب
@@ -114,26 +115,50 @@ for (const [slug, page] of Object.entries(KEYWORD_PAGES)) {
   };
 }
 
+SEO_ROUTES["/hotels"] = {
+  path: "/hotels",
+  title: "فنادق مكة ضمن برامج العمرة من الرياض | دليل الإقامة — مقصد الحرمين",
+  description: "دليل فنادق مكة في برامج مقصد الحرمين من الرياض: فنادق شارع إبراهيم الخليل وأبراج البيت والعزيزية، مع تفاصيل الوصول للحرم وأنواع الغرف.",
+  priority: 0.85,
+  changefreq: "weekly",
+  jsonLd: [
+    BUSINESS_JSONLD,
+    breadcrumb([
+      { name: "الرئيسية", path: "/" },
+      { name: "فنادق مكة", path: "/hotels" },
+    ]),
+  ],
+};
+
 for (const hotel of HOTELS_CORE) {
   const path = `/hotels/${hotel.slug}`;
   SEO_ROUTES[path] = {
     path,
-    title: `${hotel.name} | فنادق برامج العمرة من الرياض — مقصد الحرمين`,
-    description: `${hotel.name} في ${hotel.location}، ضمن خيارات الإقامة في برامج العمرة من الرياض لدى مقصد الحرمين. اسأل عن التوفر عبر واتساب.`,
-    priority: 0.6,
+    title: hotel.seoTitle,
+    description: hotel.seoDescription,
+    priority: 0.7,
     changefreq: "monthly",
     jsonLd: [
+      BUSINESS_JSONLD,
       breadcrumb([
         { name: "الرئيسية", path: "/" },
-        { name: "الفنادق", path: "/#hotels" },
+        { name: "فنادق مكة", path: "/hotels" },
         { name: hotel.name, path },
       ]),
       {
         "@context": "https://schema.org",
-        "@type": "LodgingBusiness",
+        "@type": "Hotel",
         name: hotel.name,
-        address: { "@type": "PostalAddress", addressLocality: hotel.city, addressCountry: "SA" },
+        description: hotel.blurb,
+        url: `${SITE_URL}${path}`,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: hotel.districtAndStreet,
+          addressLocality: hotel.city,
+          addressCountry: "SA",
+        },
       },
+      faqJsonLd(hotel.faqs),
     ],
   };
 }
@@ -141,7 +166,7 @@ for (const hotel of HOTELS_CORE) {
 SEO_ROUTES["/contact"] = {
   path: "/contact",
   title: "تواصل معنا | احجز عمرتك من الرياض — مقصد الحرمين",
-  description: "تواصل مع مقصد الحرمين عبر واتساب أو الهاتف أو نموذج الاستفسار لحجز برنامج العمرة من الرياض: الوجهة والمدة وعدد المسافرين والسعر الحالي.",
+  description: "تواصل مع مقصد الحرمين على 0545247616 عبر واتساب أو الهاتف أو نموذج الاستفسار لحجز برنامج العمرة من الرياض.",
   priority: 0.7,
   changefreq: "monthly",
   jsonLd: [

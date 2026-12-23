@@ -1,10 +1,7 @@
 /** أزرار عائمة: اتصال هاتفي فوق زر الواتساب — ظاهرة دائمًا خصوصًا على الهاتف */
-import { waLink } from "@/lib/brand";
+import { PHONE_DISPLAY, PHONE_TEL, waLink } from "@/lib/brand";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { Phone } from "lucide-react";
-
-const PHONE_DISPLAY = "0541739626";
-const PHONE_TEL = "+966541739626";
 
 export default function FloatingWhatsApp() {
   return (
@@ -12,7 +9,7 @@ export default function FloatingWhatsApp() {
       {/* زر الاتصال — فوق الواتساب */}
       <a
         href={`tel:${PHONE_TEL}`}
-        aria-label={`اتصل بنا على ${PHONE_DISPLAY}`}
+        aria-label={`اتصل بنا على ${PHONE_DISPLAY.primary}`}
         className="group flex items-center gap-0 rounded-full bg-[var(--gold)] text-[var(--emerald-deep)] border border-[var(--gold)]/60 shadow-[0_8px_24px_rgba(11,61,46,0.35)] transition-all duration-300 hover:scale-105 active:scale-95 overflow-hidden"
       >
         <span className="flex items-center justify-center w-14 h-14 shrink-0">
@@ -22,7 +19,7 @@ export default function FloatingWhatsApp() {
           dir="ltr"
           className="max-w-0 opacity-0 group-hover:max-w-40 group-hover:opacity-100 group-hover:pe-4 group-focus:max-w-40 group-focus:opacity-100 group-focus:pe-4 transition-all duration-300 whitespace-nowrap text-sm font-bold tracking-wider"
         >
-          {PHONE_DISPLAY}
+          {PHONE_DISPLAY.primary}
         </span>
       </a>
 

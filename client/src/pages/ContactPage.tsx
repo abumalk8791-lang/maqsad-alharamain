@@ -7,8 +7,8 @@ import FloatingWhatsApp from "@/components/landing/FloatingWhatsApp";
 import MobileCtaBar from "@/components/landing/MobileCtaBar";
 import WhatsAppIcon from "@/components/landing/WhatsAppIcon";
 import InquiryForm from "@/components/InquiryForm";
-import { ASSETS, PHONE_DISPLAY, waLink } from "@/lib/brand";
-import { Phone } from "lucide-react";
+import { ASSETS, GOOGLE_MAPS_URL, PHONE_DISPLAY, PHONE_TEL, waLink } from "@/lib/brand";
+import { MapPin, Phone } from "lucide-react";
 
 export default function ContactPage() {
   return (
@@ -29,7 +29,7 @@ export default function ContactPage() {
             <span className="kicker">نرد على استفسارك</span>
             <h1 className="mt-4 text-3xl md:text-5xl font-bold text-[var(--ivory)] leading-[1.3]">تواصل معنا</h1>
             <p className="mt-5 text-[var(--ivory)]/75 text-base md:text-lg leading-loose max-w-2xl font-light">
-              املأ النموذج أو راسلنا مباشرة عبر واتساب، ونرتب لك برنامجك: الوجهة والسكن والموعد والسعر.
+              املأ النموذج أو راسلنا مباشرة عبر واتساب على الرقم الموحد، ونرتب لك برنامجك: الوجهة والسكن والموعد والسعر.
             </p>
           </div>
         </section>
@@ -44,15 +44,20 @@ export default function ContactPage() {
               <h2 className="text-lg font-bold text-[var(--emerald-deep)] mb-6">قنوات التواصل</h2>
               <ul className="space-y-4">
                 <li>
-                  <a href={`tel:+966${PHONE_DISPLAY.primary.slice(1)}`} className="flex items-center gap-3 text-[var(--charcoal)]/80 hover:text-[var(--emerald-deep)] transition-colors">
+                  <a href={`tel:${PHONE_TEL}`} className="flex items-center gap-3 text-[var(--charcoal)]/85 hover:text-[var(--emerald-deep)] font-semibold transition-colors">
                     <Phone className="w-4 h-4 text-[var(--gold)]" />
                     <span dir="ltr">{PHONE_DISPLAY.primary}</span>
                   </a>
                 </li>
                 <li>
-                  <a href={`tel:+966${PHONE_DISPLAY.secondary.slice(1)}`} className="flex items-center gap-3 text-[var(--charcoal)]/80 hover:text-[var(--emerald-deep)] transition-colors">
-                    <Phone className="w-4 h-4 text-[var(--gold)]" />
-                    <span dir="ltr">{PHONE_DISPLAY.secondary}</span>
+                  <a
+                    href={GOOGLE_MAPS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 text-[var(--charcoal)]/80 hover:text-[var(--emerald-deep)] text-sm transition-colors"
+                  >
+                    <MapPin className="w-4 h-4 text-[var(--gold)] shrink-0" />
+                    <span>مقصد الحرمين للعمرة — خرائط جوجل (الرياض)</span>
                   </a>
                 </li>
                 <li>

@@ -4,11 +4,9 @@
  * حتى تكون أزرار التواصل أوضح وأسهل وصولًا بالإبهام.
  */
 import { useEffect, useState } from "react";
-import { waLink, PHONE_DISPLAY } from "@/lib/brand";
+import { waLink, PHONE_DISPLAY, PHONE_TEL } from "@/lib/brand";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { Phone, ClipboardList } from "lucide-react";
-
-const PHONE_TEL = "+966541739626";
 
 export default function MobileCtaBar() {
   const [visible, setVisible] = useState(false);
